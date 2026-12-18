@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f2f0">
+<title>VYBE — Find your next vibe</title>
+<style>
+:root{
+ --bg:#f8f3f0;
+ --pink:#df75a5;
+ --pink-dark:#bd477f;
+ --cream:#eee4dc;
+ --black:#24211f;
+ --muted:#89817e;
+ --white:#fff;
+ --line:#eadfda;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--black);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ padding:23px 6%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line);
+ background:rgba(248,243,240,.95);
+}
+.logo{font-size:30px;font-weight:900;letter-spacing:4px}
+.logo span{color:var(--pink-dark)}
+.tag{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:22px;align-items:center}
+nav button{
+ border:0;background:none;color:var(--black);
+ font-size:13px;font-weight:650;
+}
+nav button:hover{color:var(--pink-dark)}
+.fav-nav{
+ background:var(--black);color:white;border-radius:30px;
+ padding:11px 17px;
+}
+main{max-width:1120px;margin:auto;padding:35px 22px 70px}
+.hero{
+ background:linear-gradient(125deg,#f3d9e3,#f7eae3 58%,#e9ded5);
+ border-radius:28px;padding:55px 6%;position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"V";position:absolute;right:5%;top:-85px;
+ font-size:350px;font-weight:900;color:#ffffff30;
+ pointer-events:none;
+}
+.eyebrow{
+ font-size:10px;letter-spacing:3px;color:var(--pink-dark);
+ font-weight:800;
+}
+h1{font-size:clamp(43px,7vw,76px);line-height:1;
+ letter-spacing:-3px;margin:17px 0}
+.hero p{font-size:15px;color:#716665;max-width:420px;line-height:1.7}
+.searchbox{
+ display:flex;gap:10px;background:white;padding:9px;
+ border-radius:15px;max-width:700px;margin-top:27px;
+ position:relative;z-index:1;box-shadow:0 10px 35px #76565a12;
+}
+.searchbox input{
+ border:0;outline:0;min-width:0;flex:1;padding:12px;
+ background:transparent;
+}
+.primary{
+ background:var(--black);color:white;border:0;
+ padding:14px 22px;border-radius:11px;font-weight:700;
+}
+.primary:hover{background:var(--pink-dark)}
+.section{margin-top:43px}
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:17px;
+}
+h2{font-size:23px;letter-spacing:-.7px;margin:0}
+.muted{font-size:12px;color:var(--muted)}
+.moods{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.mood{
+ padding:20px 15px;border:1px solid var(--line);
+ background:white;border-radius:17px;text-align:left;
+ color:var(--black);transition:.2s;
+}
+.mood:hover,.mood.active{
+ border-color:var(--pink);background:#f8e4ed;
+ transform:translateY(-2px);
+}
+.mood .symbol{font-size:25px}
+.mood strong{display:block;font-size:15px;margin-top:12px}
+.mood small{font-size:11px;color:var(--muted)}
+.filters{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px;
+}
+.filter-box{
+ background:white;border:1px solid var(--line);
+ border-radius:17px;padding:19px;
+}
+.filter-box label{
+ display:block;font-size:11px;font-weight:800;
+ letter-spacing:1px;margin-bottom:13px;
+}
+select,.city-input{
+ width:100%;padding:13px;border:1px solid var(--line);
+ border-radius:10px;background:white;color:var(--black);
+ outline-color:var(--pink);
+}
+.range-line{display:flex;justify-content:space-between;font-size:12px}
+.range-line strong{font-size:21px}
+input[type=range]{width:100%;accent-color:var(--pink-dark);margin:18px 0}
+.categories{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+ border:1px solid var(--line);background:white;
+ padding:10px 16px;border-radius:30px;font-size:12px;
+ color:var(--black);
+}
+.chip.active,.chip:hover{
+ background:var(--black);color:white;border-color:var(--black);
+}
+.results{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.place{
+ background:white;border:1px solid var(--line);
+ border-radius:19px;overflow:hidden;transition:.2s;
+}
+.place:hover{transform:translateY(-4px);box-shadow:0 12px 30px #493b3512}
+.place-visual{
+ height:155px;display:grid;place-items:center;
+ font-size:53px;position:relative;
+ background:linear-gradient(140deg,#f3dce6,#f2e8de);
+}
+.place:nth-child(3n+2) .place-visual{
+ background:linear-gradient(140deg,#e9e1d8,#f5dce7);
+}
+.place:nth-child(3n) .place-visual{
+ background:linear-gradient(140deg,#ead8d3,#f5e8df);
+}
+.place-content{padding:17px}
+.place-top{display:flex;justify-content:space-between;gap:8px}
+.place h3{font-size:16px;margin:0 0 7px}
+.place small{color:var(--muted);font-size:11px}
+.price{font-size:14px;font-weight:800;margin-top:14px}
+.place-desc{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 15px}
+.details{
+ border:0;background:var(--black);color:white;
+ padding:11px 14px;border-radius:9px;font-size:12px;font-weight:700;
+}
+.heart{
+ border:0;background:none;font-size:22px;color:var(--pink-dark);
+}
+.empty{
+ background:white;border-radius:17px;padding:35px;text-align:center;
+ color:var(--muted);grid-column:1/-1;
+}
+.demo-label{
+ display:inline-block;background:#f8e5ee;color:#a33d70;
+ padding:6px 9px;border-radius:20px;font-size:9px;
+ font-weight:800;letter-spacing:.7px;
+}
+.disclaimer{
+ margin-top:17px;color:var(--muted);font-size:11px;line-height:1.6;
+}
+.modal-backdrop{
+ position:fixed;inset:0;background:#171312a8;
+ display:none;align-items:center;justify-content:center;
+ padding:18px;z-index:10;
+}
+.modal-backdrop.show{display:flex}
+.modal{
+ background:white;border-radius:22px;max-width:460px;width:100%;
+ padding:26px;position:relative;
+}
+.close{
+ position:absolute;right:17px;top:15px;
+ background:none;border:0;font-size:25px;
+}
+.modal-emoji{font-size:48px;margin:12px 0}
+.modal h2{margin-bottom:10px}
+.modal p{color:var(--muted);font-size:14px;line-height:1.7}
+footer{
+ border-top:1px solid var(--line);padding:30px 20px;
+ text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;
+}
+@media(max-width:700px){
+ header{padding:17px}
+ nav{gap:10px}
+ nav button{font-size:11px}
+ .logo{font-size:25px}
+ main{padding:20px 15px 50px}
+ .hero{padding:40px 23px}
+ .hero:after{font-size:230px;right:-20px}
+ .moods{grid-template-columns:1fr 1fr}
+ .results{grid-template-columns:1fr 1fr}
+ .place-visual{height:125px}
+ .filters{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ .results{grid-template-columns:1fr}
+ .searchbox{flex-wrap:wrap}
+ .searchbox input{flex-basis:100%}
+ .searchbox button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">VYBE<span>.</span></div>
+  <div class="tag">LESS DECIDING. MORE LIVING.</div>
+ </div>
+ <nav>
+  <button onclick="showAll()">Открий</button>
+  <button class="fav-nav" onclick="showFavorites()">♡ Любими <span id="favCount">0</span></button>
+ </nav>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</div>
+  <h1>Find your<br>next vibe.</h1>
+  <p>Открий интересни места, нови преживявания и малки бягства от ежедневието. Навсякъде в България.</p>
+  <div class="searchbox">
+   <input id="search" type="text" placeholder="Какво търсиш? Например СПА, природа...">
+   <button class="primary" onclick="render()">Открий →</button>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head">
+   <h2>Какво ти се прави?</h2>
+   <span class="muted">Избери своята VYBE</span>
+  </div>
+  <div class="moods" id="moods">
+   <button class="mood active" data-mood="Chill">
+    <span class="symbol">☁️</span><strong>Chill</strong>
+    <small>Relax & recharge</small>
+   </button>
+   <button class="mood" data-mood="Fun">
+    <span class="symbol">✨</span><strong>Fun</strong>
+    <small>Make memories</small>
+   </button>
+   <button class="mood" data-mood="Adventure">
+    <span class="symbol">🏔️</span><strong>Adventure</strong>
+    <small>Explore more</small>
+   </button>
+   <button class="mood" data-mood="Date">
+    <span class="symbol">♡</span><strong>Date</strong>
+    <small>Something special</small>
+   </button>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head"><h2>Настрой своето търсене</h2></div>
+  <div class="filters">
+   <div class="filter-box">
+    <label for="city">ГРАД ИЛИ РЕГИОН</label>
+    <input class="city-input" id="city" list="cities"
+     placeholder="Например София, Пловдив...">
+    <datalist id="cities">
+     <option value="София"><option value="Пловдив">
+     <option value="Варна"><option value="Бургас">
+     <option value="Смолян"><option value="Банско">
+     <option value="Велико Търново"><option value="Русе">
+     <option value="Стара Загора"><option value="Пампорово">
+     <option value="Цяла България">
+    </datalist>
+   </div>
+   <div class="filter-box">
+    <label>БЮДЖЕТ НА ЧОВЕК</label>
+    <div class="range-line">
+     <span>Максимум</span>
+     <strong>€<span id="amount">50</span></strong>
+    </div>
+    <input id="budget" type="range" min="0" max="200" value="50">
+    <div class="range-line"><span>€0</span><span>€200+</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head"><h2>Разгледай категории</h2></div>
+  <div class="categories" id="categories">
+   <button class="chip active" data-cat="Всички">Всички</button>
+   <button class="chip" data-cat="Кафенета">☕ Кафенета</button>
+   <button class="chip" data-cat="Ресторанти">🍽️ Ресторанти</button>
+   <button class="chip" data-cat="Природа">🌿 Природа</button>
+   <button class="chip" data-cat="Култура">🏛️ Култура</button>
+   <button class="chip" data-cat="Романтични">♡ Романтични</button>
+   <button class="chip" data-cat="СПА">✦ СПА</button>
+   <button class="chip" data-cat="Спорт">⚡ Спорт</button>
+   <button class="chip" data-cat="Нощен живот">🌙 Нощен живот</button>
+  </div>
+ </section>
+
+ <section class="section" id="ideas">
+  <div class="section-head">
+   <div>
+    <h2 id="resultTitle">Идеи за теб</h2>
+    <span class="muted" id="count"></span>
+   </div>
+   <span class="demo-label">DEMO VERSION</span>
+  </div>
+  <div class="results" id="results"></div>
+  <div class="disclaimer">
+   Демонстрационна версия на VYBE. Показаните предложения са примерни идеи,
+   а не проверени реални обекти или оферти. Цените са ориентировъчни.
+  </div>
+ </section>
+</main>
+
+<footer>VYBE · DISCOVER YOUR WORLD · BULGARIA</footer>
+
+<div class="modal-backdrop" id="modal" onclick="closeOutside(event)">
+ <div class="modal">
+  <button class="close" onclick="closeModal()">×</button>
+  <div class="modal-emoji" id="modalEmoji"></div>
+  <div class="demo-label">ДЕМО ПРЕДЛОЖЕНИЕ</div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalDesc"></p>
+  <div class="price" id="modalPrice"></div>
+  <p id="modalCity"></p>
+  <button class="primary" onclick="closeModal()">Разгледай още</button>
+ </div>
+</div>
+
+<script>
+const places=[
+ {id:1,name:"Кафе с гледка",cat:"Кафенета",price:8,emoji:"☕",
+ moods:["Chill","Date"],desc:"Спокойно кафе, красива гледка и време за приятни разговори."},
+ {id:2,name:"Планинска разходка",cat:"Природа",price:0,emoji:"🏔️",
+ moods:["Chill","Adventure"],desc:"Открий красиви маршрути и свеж въздух сред природата."},
+ {id:3,name:"Романтична вечеря",cat:"Ресторанти",price:35,emoji:"🍷",
+ moods:["Date"],desc:"Идея за специална вечер с вкусна храна и приятна атмосфера."},
+ {id:4,name:"СПА бягство",cat:"СПА",price:55,emoji:"🧖",
+ moods:["Chill","Date"],desc:"Време за почивка, релакс и презареждане."},
+ {id:5,name:"Велосипедно приключение",cat:"Спорт",price:15,emoji:"🚴",
+ moods:["Fun","Adventure"],desc:"Активен ден с нови маршрути и предизвикателства."},
+ {id:6,name:"Музей и история",cat:"Култура",price:10,emoji:"🏛️",
+ moods:["Chill","Adventure"],desc:"Разгледай интересни места и опознай историята."},
+ {id:7,name:"Коктейл вечер",cat:"Нощен живот",price:25,emoji:"🌙",
+ moods:["Fun"],desc:"Идея за вечер с музика, компания и забавления."},
+ {id:8,name:"Уютен уикенд",cat:"Романтични",price:90,emoji:"🕯️",
+ moods:["Date","Chill"],desc:"Идея за романтично бягство и смяна на обстановката."},
+ {id:9,name:"Пикник сред природата",cat:"Природа",price:12,emoji:"🧺",
+ moods:["Fun","Chill"],desc:"Храна, природа и приятна компания на открито."},
+ {id:10,name:"Кулинарно преживяване",cat:"Ресторанти",price:45,emoji:"🍽️",
+ moods:["Fun","Date"],desc:"Открий нови вкусове и интересни ястия."},
+ {id:11,name:"Творческа работилница",cat:"Култура",price:30,emoji:"🎨",
+ moods:["Fun","Chill"],desc:"Пробвай нещо ново и създай нещо със собствените си ръце."},
+ {id:12,name:"Приключение на открито",cat:"Спорт",price:40,emoji:"🧗",
+ moods:["Adventure","Fun"],desc:"Ден с движение, емоции и нови предизвикателства."}
+];
+
+let mood="Chill";
+let category="Всички";
+let favorites=JSON.parse(localStorage.getItem("vybe-favorites")||"[]");
+let favoritesOnly=false;
+
+const $=id=>document.getElementById(id);
+const budget=$("budget");
+
+budget.addEventListener("input",()=>{
+ $("amount").textContent=budget.value;
+ render();
+});
+
+$("city").addEventListener("input",render);
+$("search").addEventListener("input",render);
+
+document.querySelectorAll(".mood").forEach(button=>{
+ button.addEventListener("click",()=>{
+  mood=button.dataset.mood;
+  document.querySelectorAll(".mood").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  favoritesOnly=false;
+  render();
+ });
+});
+
+document.querySelectorAll(".chip").forEach(button=>{
+ button.addEventListener("click",()=>{
+  category=button.dataset.cat;
+  document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  favoritesOnly=false;
+  render();
+ });
+});
+
+function saveFavorites(){
+ localStorage.setItem("vybe-favorites",JSON.stringify(favorites));
+ $("favCount").textContent=favorites.length;
+}
+
+function toggleFavorite(id){
+ favorites=favorites.includes(id)
+  ?favorites.filter(x=>x!==id)
+  :[...favorites,id];
+ saveFavorites();
+ render();
+}
+
+function showAll(){
+ favoritesOnly=false;
+ $("resultTitle").textContent="Идеи за теб";
+ render();
+ $("ideas").scrollIntoView({behavior:"smooth"});
+}
+
+function showFavorites(){
+ favoritesOnly=true;
+ $("resultTitle").textContent="Твоите любими";
+ render();
+ $("ideas").scrollIntoView({behavior:"smooth"});
+}
+
+function openDetails(id){
+ const p=places.find(x=>x.id===id);
+ if(!p)return;
+ $("modalEmoji").textContent=p.emoji;
+ $("modalTitle").textContent=p.name;
+ $("modalDesc").textContent=p.desc;
+ $("modalPrice").textContent="От €"+p.price+" / човек";
+ $("modalCity").textContent="Категория: "+p.cat+
+  " · Избрана локация: "+($("city").value.trim()||"България");
+ $("modal").classList.add("show");
+}
+
+function closeModal(){
+ $("modal").classList.remove("show");
+}
+function closeOutside(e){
+ if(e.target===$("modal"))closeModal();
+}
+
+function render(){
+ const city=$("city").value.trim();
+ const search=$("search").value.trim().toLowerCase();
+ const max=Number(budget.value);
+
+ const filtered=places.filter(p=>{
+  const matchesMood=p.moods.includes(mood);
+  const matchesCategory=category==="Всички"||p.cat===category;
+  const matchesBudget=p.price<=max;
+  const matchesSearch=(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(search);
+  const matchesFavorite=!favoritesOnly||favorites.includes(p.id);
+
+  return matchesMood&&matchesCategory&&matchesBudget&&
+   matchesSearch&&matchesFavorite;
+ });
+
+ $("count").textContent=filtered.length+" предложения";
+ $("results").innerHTML="";
+
+ if(!filtered.length){
+  $("results").innerHTML=
+   '<div class="empty">Няма подходящи предложения. Промени филтрите или потърси нещо друго. ♡</div>';
+  return;
+ }
+
+ filtered.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="place";
+
+  const visual=document.createElement("div");
+  visual.className="place-visual";
+  visual.textContent=p.emoji;
+
+  const content=document.createElement("div");
+  content.className="place-content";
+
+  const top=document.createElement("div");
+  top.className="place-top";
+
+  const title=document.createElement("h3");
+  title.textContent=p.name;
+
+  const heart=document.createElement("button");
+  heart.className="heart";
+  heart.textContent=favorites.includes(p.id)?"♥":"♡";
+  heart.setAttribute("aria-label","Запази в любими");
+  heart.addEventListener("click",()=>toggleFavorite(p.id));
+
+  top.append(title,heart);
+
+  const cat=document.createElement("small");
+  cat.textContent=p.cat+" · "+(city||"България");
+
+  const desc=document.createElement("p");
+  desc.className="place-desc";
+  desc.textContent=p.desc;
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent="От €"+p.price+" / човек";
+
+  const details=document.createElement("button");
+  details.className="details";
+  details.textContent="Виж идеята →";
+  details.addEventListener("click",()=>openDetails(p.id));
+
+  content.append(top,cat,desc,price,details);
+  card.append(visual,content);
+  $("results").append(card);
+ });
+}
+
+saveFavorites();
+render();
+</script>
+</body>
+</html>
